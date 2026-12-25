@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Licence generator (seller only)</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#eef2f1;color:#14302b}
+button,input,select{font:inherit;padding:9px 12px;border:1px solid #b9cbc6;border-radius:6px;background:#fff;color:inherit}
+button{cursor:pointer}.go{background:#0b6e5b;border-color:#0b6e5b;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#0f3d35;align-items:center}nav b{color:#ffc94a;font-size:20px;margin-right:12px}nav .on{background:#ffc94a}
+main{padding:14px;max-width:1100px;margin:auto}.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.c{background:#fff;padding:14px;border-radius:8px}.big{font-size:28px;font-weight:700}.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:8px;border-bottom:1px solid #dde7e4;text-align:left}.s{overflow-x:auto}
+input,textarea{max-width:100%}textarea{width:100%}#r{display:none}@media print{nav,main{display:none}#r{display:block;width:72mm;font:12px monospace;white-space:pre-wrap}}
+</style><main><div class="c"><h2>Licence generator</h2><p>Keep this file private. Never give it to a customer.</p><p><input id="i" placeholder="Customer machine ID"> <input id="d" type="number" value="30"> days <button class="go" onclick="make()">Create key</button> <button onclick="make(1)">Create PIN reset key (1 day)</button> <button onclick="make(2)">Create unlock key (paste the lock code)</button></p><textarea id="o" rows="5"></textarea></div></main><script>
+async function make(r){const a=btoa(JSON.stringify({m:['','RESET-','UNLOCK-'][r===1?1:r===2?2:0]+i.value.trim().toUpperCase(),e:Date.now()+(r?1:d.value)*864e5})),k=await crypto.subtle.importKey('jwk',{"key_ops":["sign"],"ext":true,"kty":"EC","x":"ZMrWpgKBdpysQaNJhe-BVgxGlp4Iml-N2YvrRChCklo","y":"oqv7m-SB1LGQMuP6HKIIvvMYHo4IBgAGPLJHvFys72Q","crv":"P-256","d":"267yTvi02FpvC1mJVvniCBpspDeOPPOWFW3p0MZo-YI"},{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+const s=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,Uint8Array.from(atob(a),x=>x.charCodeAt(0)));o.value=a+'.'+btoa(String.fromCharCode(...new Uint8Array(s)))}
+</script>
